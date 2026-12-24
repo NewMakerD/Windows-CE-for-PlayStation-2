@@ -1,0 +1,5 @@
+DIRS= \
+    kernel \
+    gwe \
+    drivers \
+    apps

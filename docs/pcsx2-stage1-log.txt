@@ -1,0 +1,40 @@
+PS2CE loader (ceboot) 0.1 - stage 1
+[    2,2372] Region: PAL
+[    2,2374] Started as: host:ceboot.elf
+[    2,2374] 
+[    2,2376] Looking for NK.BIN:
+[    2,2380]   host:NK.BIN ... found
+[    2,2384] 
+[    2,2384] Free RAM for the image: 0x00260000-0x01FC0000 (physical)
+[    2,2396] Loading host:NK.BIN 
+[    2,2396] Loaded 1 records, 1937 bytes at 0x80800000-0x80800791
+[    2,2397] Entry point: 0x80800000
+[    2,2399] Starting kernel...
+[    3,6898] 
+[    3,6899] === PS2CE test kernel: control received ===
+[    3,6899] Boot info from ceboot:
+[    3,6900]   loader version 0x00000001
+[    3,6900]   video mode     0x00000001
+[    3,6900]   image start    0x80800000
+[    3,6900]   image end      0x80800791
+[    3,6901]   entry point    0x80800000
+[    3,6901]   records        0x00000001
+[    3,6901]   boot path      host:NK.BIN
+[    3,6901] CPU state:
+[    3,6901]   PRId           0x00002E20
+[    3,6901]   Status         0x70020C01
+[    3,6901]   Config         0x00073443
+[    3,6902]   mode: kernel
+[    3,6902]   interrupts: off
+[    3,6902] GS: screen tinted, blinking green/blue every 0.5 s
+[    4,6911] [testkernel] alive 1 s
+[    5,6901] [testkernel] alive 2 s
+[    6,6899] [testkernel] alive 3 s
+[    7,6898] [testkernel] alive 4 s
+[    8,6902] [testkernel] alive 5 s
+[    9,6900] [testkernel] alive 6 s
+[   10,6903] [testkernel] alive 7 s
+[   11,6901] [testkernel] alive 8 s
+[   12,6899] [testkernel] alive 9 s
+[   13,6900] [testkernel] alive 10 s
+[   14,6900] [testkernel] alive 11 s

@@ -1,0 +1,29 @@
+;
+; PS2CE platform registry.
+;
+
+; The test application starts after the system processes (device, GWES and
+; the shell use the lower Launch numbers).
+[HKEY_LOCAL_MACHINE\init]
+    ; The controller as mouse and keyboard, once GWES (Launch30) is up.
+    "Launch60"="ps2pad.exe"
+    "Depend60"=hex:1e,00
+    "Launch90"="ps2hello.exe"
+
+; Display driver (ddi_ps2.dll). FlickerFilter=1 mixes each TV line with the
+; next one (both GS read circuits) so one-pixel lines do not flicker on an
+; interlaced TV; 0 gives the sharp, unfiltered picture.
+[HKEY_LOCAL_MACHINE\Drivers\Display\PS2]
+    "FlickerFilter"=dword:1
+
+[HKEY_LOCAL_MACHINE\Drivers\BuiltIn\WaveDev]
+    "Dll"="ps2wave.dll"
+    "Prefix"="WAV"
+    "Index"=dword:1
+    "Order"=dword:0
+    "Priority256"=dword:98
+
+; The sound test (two tones and a door) plays a few seconds after the desktop.
+[HKEY_LOCAL_MACHINE\init]
+    "Launch96"="ps2tone.exe"
+    "Depend96"=hex:1e,00

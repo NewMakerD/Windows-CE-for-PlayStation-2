@@ -1,0 +1,15 @@
+!if 0
+The platform's GWES drivers in one library (gwe_drv.lib).
+!endif
+
+SYNCHRONIZE_DRAIN=1
+RELEASETYPE=PLATFORM
+TARGETNAME=gwe_drv
+TARGETTYPE=LIBRARY
+
+SOURCELIBS= \
+    $(_TARGETPLATROOT)\lib\$(_CPUINDPATH)\nleddrv.lib \
+    $(_TARGETPLATROOT)\lib\$(_CPUINDPATH)\battery.lib
+
+TARGETLIBS=
+SOURCES=

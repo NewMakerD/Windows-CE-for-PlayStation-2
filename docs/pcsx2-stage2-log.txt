@@ -1,0 +1,28 @@
+PS2CE loader (ceboot) 0.1 - stage 1
+[    1,2347] Region: PAL
+[    1,2350] Started as: host:ceboot.elf
+[    1,2350] 
+[    1,2351] Looking for NK.BIN:
+[    1,2354]   host:NK.BIN ... found
+[    1,2357] 
+[    1,2357] Free RAM for the image: 0x00260000-0x01FC0000 (physical)
+[    1,2419] Loading host:NK.BIN ..
+[    1,2420] Loaded 22 records, 747724 bytes at 0x80400000-0x804BB7C8
+[    1,2422] Entry point: 0x80400004
+[    1,2423] Starting kernel...
+[    2,8486] PS2CE: OAL StartUp on the Emotion Engine, entering KernelStart
+[    2,8492] Windows CE Kernel for MIPS Built on May  5 2000 at 17:15:58
+[    2,8493] PS2CE: OEMInit on the Emotion Engine
+[    2,8498] PS2CE: ceboot 0.1, PAL video, image 80400000-804BB7C8, entry 80400004
+[    2,8498] PS2CE: image loaded from host:NK.BIN
+[    2,8499] PS2CE: interrupt vector 0x200 <- 6 words, jump 3C1A8040 375A38E8
+[    2,8500] PS2CE: OEMInit done, 1 ms tick from COP0 Count at 294912000 Hz
+[    2,8509] timr intr: 5201c, 51eb2
+[   18,0489] timr intr: 99f5b, 99eb2
+[   18,0495] timr intr: e1f33, e1eb2
+[   18,0496] timr intr: 129f3f, 129eb2
+[   18,0665] timr intr: 171ed4, 171eb2
+[   18,0670] timr intr: 1b9f6b, 1b9eb2
+[   18,0671] ReportErrorAsync: R5900 Exception: Jump to unaligned address (PC: 0xfffffa3a)
+[   18,0673] (VMManager) Pausing...
+... (50 'TLB Miss' lines from PCSX2 omitted)

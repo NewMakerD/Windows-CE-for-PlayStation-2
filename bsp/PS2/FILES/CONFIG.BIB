@@ -1,0 +1,21 @@
+;
+; PS2CE memory layout (32 MB EE RAM, physical addresses through KSEG0).
+;
+;   0x80000000  exception vectors, kernel data page at 0x80001000
+;   0x800FF000  boot info page written by ceboot
+;   0x80400000  NK image, loaded by ceboot (its load window starts at 0x80260000)
+;   0x81000000  RAM for the kernel, processes and the object store (15 MB)
+;   0x81F00000  frame buffer of the display driver (1 MB, ps2gs.h)
+;
+MEMORY
+;   Name       Start     Size      Type
+    NK         80400000  00C00000  RAMIMAGE
+    RAM        81000000  00F00000  RAM
+    FRAMEBUF   81F00000  00100000  RESERVED
+
+CONFIG
+    COMPRESSION=ON
+    KERNELFIXUPS=ON
+    PROFILE=OFF
+;   ROMFLAGS 0x0001 disallow paging, 0x0002 not all KMode, 0x0004 CELog
+    ROMFLAGS=0

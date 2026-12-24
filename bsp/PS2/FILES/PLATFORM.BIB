@@ -1,0 +1,18 @@
+;
+; PS2CE platform modules and files: the display driver (GWES loads ddi.dll),
+; ps2pad.exe (the controller as mouse and keyboard) and ps2hello.exe, the
+; first user process (both started from HKLM\init, see PLATFORM.REG).
+;
+MODULES
+;  Name            Path                                           Memory Type
+;  --------------  ---------------------------------------------  -----------
+   ddi.dll         $(_FLATRELEASEDIR)\ddi_ps2.dll                 NK  SH
+   ps2pad.exe      $(_FLATRELEASEDIR)\ps2pad.exe                  NK  S
+   ps2hello.exe    $(_FLATRELEASEDIR)\ps2hello.exe                NK  S
+
+   ps2wave.dll     $(_FLATRELEASEDIR)\ps2wave.dll                NK  SH
+   ps2tone.exe     $(_FLATRELEASEDIR)\ps2tone.exe                NK  S
+
+FILES
+;  Name            Path                                           Memory Type
+;  --------------  ---------------------------------------------  -----------

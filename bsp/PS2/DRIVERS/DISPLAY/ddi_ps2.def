@@ -1,0 +1,5 @@
+; PS2CE display driver: loaded by GWES as ddi.dll.
+LIBRARY DDI
+
+EXPORTS
+    DrvEnableDriver

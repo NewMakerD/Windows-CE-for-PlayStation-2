@@ -1,0 +1,4 @@
+#
+# Indirection to the shared Windows CE make file; edit SOURCES instead.
+#
+!INCLUDE $(_MAKEENVROOT)\makefile.def

@@ -1,0 +1,19 @@
+!if 0
+PS2CE display driver (ddi.dll): GPE driver for the GS, see ps2disp.cpp.
+!endif
+
+TARGETNAME=ddi_ps2
+RELEASETYPE=PLATFORM
+TARGETTYPE=DYNLINK
+NOMIPS16CODE=1
+
+TARGETLIBS= \
+    $(_PROJECTROOT)\cesysgen\sdk\lib\$(_CPUINDPATH)\coredll.lib \
+    $(_COMMONOAKROOT)\lib\$(_CPUINDPATH)\emul.lib \
+    $(_COMMONOAKROOT)\lib\$(_CPUINDPATH)\gpe.lib
+
+CDEFINES=$(CDEFINES) -DDDI
+INCLUDES=..\..\inc
+
+SOURCES= \
+    ps2disp.cpp

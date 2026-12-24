@@ -1,0 +1,4 @@
+DIRS= \
+    ps2hello \
+    ps2pad \
+    ps2tone

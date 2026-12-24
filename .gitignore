@@ -1,0 +1,27 @@
+# Build results. NK.BIN, the disc and USB images and ps2ce.elf contain
+# Microsoft code: never commit them.
+out/
+*.o
+*.elf
+*.irx
+*.bin
+*.iso
+*.img
+*.cue
+ceboot/irx/
+ceboot/nk_bin.c
+testkernel/*.map
+
+# Microsoft sample code from Platform Builder's CEPC platform, copied from
+# your own install at build time (tools/pb_build_guest.cmd)
+bsp/PS2/GWE/BATTERY/battery.c
+bsp/PS2/GWE/NLEDDRV/nleddrv.cpp
+
+# Personal notes and editor settings (the public story is docs/STORY.ru.md)
+/STORY.md
+.vscode/
+tools/__pycache__/
+*.pyc
+
+# Notes about the local Platform Builder install
+docs/pb-r4100-repair.txt

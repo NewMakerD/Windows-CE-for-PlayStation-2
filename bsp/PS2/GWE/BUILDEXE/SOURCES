@@ -1,0 +1,22 @@
+!if 0
+gwes.exe: the sysgen'd GWES library linked with the platform's GWES drivers.
+In the platform build _COMMONOAKROOT points at the project's cesysgen output.
+!endif
+
+SYNCHRONIZE_DRAIN=1
+RELEASETYPE=PLATFORM
+EXEENTRY=WinMain
+TARGETNAME=gwes
+TARGETTYPE=PROGRAM
+
+TARGETLIBS= \
+!if exist($(_COMMONOAKROOT)\target\$(_CPUINDPATH)\usa\gwes.res)
+    $(_COMMONOAKROOT)\target\$(_CPUINDPATH)\usa\gwes.res \
+!endif
+    $(_COMMONOAKROOT)\lib\$(_CPUINDPATH)\gwes.lib \
+    $(_COMMONOAKROOT)\lib\$(_CPUINDPATH)\gwestubs.lib \
+    $(_TARGETPLATROOT)\lib\$(_CPUINDPATH)\gwe_drv.lib \
+    $(_COMMONSDKROOT)\lib\$(_CPUINDPATH)\coredll.lib
+
+SOURCES=
+WINCETARGETFILES=dummy

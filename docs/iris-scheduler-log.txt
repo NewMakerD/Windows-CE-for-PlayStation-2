@@ -1,0 +1,23 @@
+PS2CE loader (ceboot) 0.2
+Region: PAL
+Started as: host:  C:\ps2ce\out\ce\ps2ce.elf
+Looking for NK.BIN:
+built into this ELF ... found
+Free RAM for the image: 0x00320000-0x01FC0000 (physical)
+Loading built-in NK.BIN ..
+Loaded 21 records, 754916 bytes at 0x80400000-0x804BD7C8
+Entry point: 0x80400004
+Starting kernel...
+PS2CE: kernel MMU code adapted to the R5900 (VR4100 page frames, PageMask)
+PS2CE: OAL StartUp on the Emotion Engine, entering KernelStart
+Windows CE Kernel for MIPS Built on May  5 2000 at 17:15:58
+PS2CE: OEMInit on the Emotion Engine
+PS2CE: ceboot 0.2, PAL video, image 80400000-804BD7C8, entry 80400004
+PS2CE: image loaded from built-in NK.BIN
+PS2CE: CPU PRId 00002E20: implementation 2E (R5900), revision 2.0
+PS2CE: kernel console on the TV, 91 x 28 characters
+PS2CE: R5900 MMU patches in place (page frames in 4 KB units, PageMask 0)
+PS2CE: interrupt vector 0x200 <- 6 words, jump 3C1A8040 375A48A0
+PS2CE: OEMInit done, 1 ms tick from COP0 Count at 294912000 Hz
+InitializeJit
+PS2CE: first OEMIdle - the scheduler is running

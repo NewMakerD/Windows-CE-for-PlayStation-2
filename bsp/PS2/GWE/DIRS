@@ -1,0 +1,11 @@
+!if 0
+GWES for PS2CE. Platform Builder 3.0 links gwes.exe in the platform tree:
+the sysgen'd gwes.lib plus the platform's GWES drivers (battery and
+notification LED stubs from the CEPC sample; the PS2 has neither).
+!endif
+
+DIRS= \
+    battery \
+    nleddrv \
+    all \
+    buildexe

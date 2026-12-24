@@ -1,0 +1,96 @@
+module           in place  stub stub+D sync.p c0stub skipped  stubs in
+afd.dll                12     3      0      0      0       0  slack
+asform.dll              1     6      0      0      0       0  slack
+atadisk.dll             1     2      0      0      0       0  slack
+ceddk.dll               0     0      6      0      0       0  slack
+ceshell.dll             4     3      0      0      0       0  slack
+cmd.exe                 6     2      0      0      0       0  slack
+commctrl.dll           14    21      1      0      0       0  section
+commdlg.dll             0     1      0      0      0       0  slack
+console.dll             0     2      0      0      0       0  slack
+coredll.dll            35    63      1      0      0       0  slack
+cxport.dll              2     0      0      0      0       0  in place
+ddi.dll                 1     8      0      0      0       0  section
+dualio.dll              0     1      0      0      0       0  slack
+explorer.exe            5     5      0      0      0       0  section
+fatfs.dll               4     2      0      0      0       0  slack
+filesys.exe            11     9      0      0      0       0  slack
+gwes.exe               24    44      2      0      0       0  section
+hwxusa.dll              2     2      0      0      0       0  slack
+ieceext.dll             1     3      0      0      0       0  slack
+iesample.exe            0     1      0      0      0       0  slack
+ircomm.dll              0     1      0      0      0       0  slack
+irdastk.dll             4     7      0      0      0       0  slack
+jscript.dll             5    15      2      0      0       0  slack
+mshtml.dll             20    89      6      0      0       0  slack
+msim.dll                0     2      0      0      0       0  slack
+ndis.dll               15     9      0      0      0       0  slack
+ne2000.dll              2     8      0      0      0       0  slack
+netbios.dll             3     1      0      0      0       0  slack
+netui.dll               1     3      0      0      0       0  slack
+nk.exe                  8    31      0     27     10       0  slack
+ntlmssp.dll             1     5      0      0      0       0  slack
+ole32.dll               3     6      0      0      0       0  slack
+oleaut32.dll            3    16      7      0      0       0  section
+ppp.dll                 1    13      0      0      0       0  slack
+proxim.dll              3     6      0      0      0       0  slack
+redir.dll              10    13      0      0      0       0  slack
+remnet.exe              0     2      0      0      0       0  slack
+rnaapp.exe              1     0      0      0      0       0  in place
+schannel.dll            2    12      0      0      0       0  slack
+shdocvw.dll             3     0      0      0      0       0  in place
+shlwapi.dll             4     5      0      0      0       0  slack
+softkb.dll              2     1      0      0      0       0  slack
+splusa.dll              1     2      2      0      0       0  slack
+sramdisk.dll            1     4      0      0      0       0  slack
+tapi.dll                1     4      0      0      0       0  slack
+tcpstk.dll             38    12      1      0      0       0  slack
+termctrl.dll            0     4      0      0      0       0  slack
+trueffs.dll             4    14      0      0      0       0  slack
+unimodem.dll            1     2      0      0      0       0  slack
+urlmon.dll              3    39      2      0      0       0  slack
+waveapi.dll             0     7      0      0      0       0  slack
+wininet.dll            26    23      2      0      0       0  slack
+xircce2.dll             0     4      0      0      0       0  slack
+
+loops rewritten: 289 in place, 538 with a stub, 32 with a stub carrying the delay slot; skipped 0
+COP0 hazards: 59 found, 27 SYNC.P in place, 10 through a stub, 0 left open
+
+COP0 sites (the write or TLB instruction, its kind, the fix):
+nk.exe: KernelStart+0xE0                     mtc0 Index                   NOP -> SYNC.P
+nk.exe: KernelStart+0x11C                    mtc0 Index                   NOP -> SYNC.P
+nk.exe: KernelStart+0x14C                    mtc0 Index                   NOP -> SYNC.P
+nk.exe: KernelStart+0x158                    tlbwi/tlbwr                  NOP -> SYNC.P
+nk.exe: FlushTLB+0x10                        mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: FlushTLB+0x38                        mtc0 Index                   NOP -> SYNC.P
+nk.exe: FlushTLB+0x54                        mtc0 EntryHi                 stub
+nk.exe: INTERRUPTS_OFF+0x0                   mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: SetCPUASID+0x28                      mtc0 EntryHi                 stub
+nk.exe: KCall+0x34                           mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GeneralException+0xE8                mtc0 Status (exl)            stub
+nk.exe: GeneralException+0x100               mtc0 Status (disable)        stub
+nk.exe: GeneralException+0x10C               mtc0 Status (restore)        shifted up into a NOP
+nk.exe: GeneralException+0x184               mtc0 EPC                     shifted down into a NOP
+nk.exe: GeneralException+0x234               mtc0 Status (exl)            stub
+nk.exe: GeneralException+0x350               mtc0 EntryHi                 stub
+nk.exe: GeneralException+0x3D4               mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GeneralException+0x418               mtc0 EPC                     NOP -> SYNC.P
+nk.exe: GeneralException+0x434               mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GeneralException+0x494               tlbp                         shifted up into a NOP
+nk.exe: APICall+0x88                         mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: APICall+0xA4                         mtc0 Status (restore)        NOP -> SYNC.P
+nk.exe: APICallReturn+0x2C                   mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: APICallReturn+0x48                   mtc0 Status (restore)        NOP -> SYNC.P
+nk.exe: DisabledInterruptHandler+0x20        mtc0 Status (disable)        stub
+nk.exe: xxCaptureContext+0x104               mtc0 Status (disable)        stub
+nk.exe: xxCaptureContext+0x144               mtc0 Status (restore)        NOP -> SYNC.P
+nk.exe: RtlpExecuteHandlerForException+0x38  mtc0 Status (disable)        stub
+nk.exe: RtlpExecuteHandlerForException+0x84  mtc0 EPC                     NOP -> SYNC.P
+nk.exe: RtlpExecuteHandlerForUnwind+0x38     mtc0 Status (disable)        stub
+nk.exe: RtlpExecuteHandlerForUnwind+0x78     mtc0 EPC                     NOP -> SYNC.P
+nk.exe: GoToKernTime+0x10                    mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GoToUserTime+0x10                    mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: NextThread+0x1C                      mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: NextThread+0x110                     mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GetKHeap+0x18                        mtc0 Status (disable)        NOP -> SYNC.P
+nk.exe: GetKHeap+0xC8                        mtc0 Status (disable)        NOP -> SYNC.P

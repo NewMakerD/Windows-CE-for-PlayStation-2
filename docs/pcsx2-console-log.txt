@@ -1,0 +1,27 @@
+PS2CE loader (ceboot) 0.2
+[    1,2315] Region: PAL
+[    1,2316] Started as: host:ceboot.elf
+[    1,2316] 
+[    1,2318] Looking for NK.BIN:
+[    1,2321]   host:NK.BIN ... found
+[    1,2323] 
+[    1,2323] Free RAM for the image: 0x00260000-0x01FC0000 (physical)
+[    1,2367] Loading host:NK.BIN ..
+[    1,2368] Loaded 20 records, 753260 bytes at 0x80400000-0x804BD7C8
+[    1,2368] Entry point: 0x80400004
+[    1,2369] Starting kernel...
+[    2,7640] PS2CE: OAL StartUp on the Emotion Engine, entering KernelStart
+[    2,7647] Windows CE Kernel for MIPS Built on May  5 2000 at 17:15:58
+[    2,7648] PS2CE: OEMInit on the Emotion Engine
+[    2,7652] PS2CE: ceboot 0.2, PAL video, image 80400000-804BD7C8, entry 80400004
+[    2,7652] PS2CE: image loaded from host:NK.BIN
+[    2,7653] PS2CE: CPU PRId 00002E20: implementation 2E (R5900), revision 2.0
+[    2,7653] PS2CE: kernel console on the TV, 91 x 28 characters
+[    2,7654] PS2CE: interrupt vector 0x200 <- 6 words, jump 3C1A8040 375A4284
+[    2,7655] PS2CE: OEMInit done, 1 ms tick from COP0 Count at 294912000 Hz
+[   17,5784] timr intr: a9f90, a9ecc
+[   17,5788] timr intr: f1fcc, f1ecc
+[   17,5959] timr intr: 139f02, 139ecc
+[   17,5960] timr intr: 18228e, 181ecc
+[   17,5962] timr intr: 1c9f91, 1c9ecc
+... (50 'TLB Miss' lines from PCSX2 omitted)

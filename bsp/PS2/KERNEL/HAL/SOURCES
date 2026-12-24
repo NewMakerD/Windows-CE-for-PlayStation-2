@@ -1,0 +1,33 @@
+!if 0
+PS2CE OAL (hal.lib) for the Emotion Engine.
+!endif
+
+TARGETNAME=hal
+RELEASETYPE=PLATFORM
+WINCECPU=1
+TARGETTYPE=LIBRARY
+INCLUDES=..\..\inc
+CDEFINES=$(CDEFINES) -DWINCEMACRO
+NOMIPS16CODE=1
+
+SOURCES= \
+    oalinit.c \
+    oalintr.c \
+    oaltime.c \
+    oaldebug.c \
+    oalcon.c \
+    oalfont.c \
+    oalgs.c \
+    oalpad.c \
+    oalsnd.c \
+    oalpatch.c \
+    oalioctl.c \
+    oalmisc.c
+
+MIPS_SOURCES= \
+    mips\startup.s \
+    mips\cache.s \
+    mips\intr.s \
+    mips\gif.s \
+    mips\sif.s \
+    mips\tlb.s

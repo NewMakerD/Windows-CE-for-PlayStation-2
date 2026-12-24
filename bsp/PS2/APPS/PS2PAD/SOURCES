@@ -1,0 +1,15 @@
+!if 0
+PS2CE controller input: the pad in port 1 as mouse and keyboard (see ps2pad.c).
+!endif
+
+TARGETNAME=ps2pad
+RELEASETYPE=PLATFORM
+TARGETTYPE=PROGRAM
+EXEENTRY=WinMain
+NOMIPS16CODE=1
+INCLUDES=..\..\inc
+
+# Import library of the coredll built for this project.
+TARGETLIBS=$(_PROJECTROOT)\cesysgen\sdk\lib\$(_CPUINDPATH)\coredll.lib
+
+SOURCES=ps2pad.c

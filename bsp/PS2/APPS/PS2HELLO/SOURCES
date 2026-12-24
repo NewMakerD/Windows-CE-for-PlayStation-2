@@ -1,0 +1,15 @@
+!if 0
+PS2CE test application: the first user process (see ps2hello.c).
+!endif
+
+TARGETNAME=ps2hello
+RELEASETYPE=PLATFORM
+TARGETTYPE=PROGRAM
+EXEENTRY=WinMain
+NOMIPS16CODE=1
+INCLUDES=..\..\inc
+
+# Import library of the coredll built for this project (MINKERN).
+TARGETLIBS=$(_PROJECTROOT)\cesysgen\sdk\lib\$(_CPUINDPATH)\coredll.lib
+
+SOURCES=ps2hello.c

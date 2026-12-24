@@ -1,0 +1,19 @@
+!if 0
+PS2CE kernel executable without the kernel debugger (nknodbg.exe -> nk.exe).
+!endif
+
+RELEASETYPE=PLATFORM
+WINCECPU=1
+EXEENTRY=StartUp
+EXEBASE=0x8C580000
+SYNCHRONIZE_DRAIN=1
+TARGETTYPE=PROGRAM
+TARGETNAME=nknodbg
+TARGETLIBS=$(_COMMONOAKROOT)\lib\$(_CPUDEPPATH)\nk.lib \
+           $(_TARGETPLATROOT)\lib\$(_CPUDEPPATH)\hal.lib \
+           $(_COMMONOAKROOT)\lib\$(_CPUINDPATH)\fulllibc.lib
+
+LDEFINES=-subsystem:native /DEBUG /DEBUGTYPE:CV /FIXED:NO
+
+SOURCES=nokd.c
+WINCETARGETFILES=dummy

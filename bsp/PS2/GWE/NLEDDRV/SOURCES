@@ -1,0 +1,12 @@
+!if 0
+Notification LED driver stub for GWES (from the CEPC sample): no LEDs.
+!endif
+
+SYNCHRONIZE_DRAIN=1
+TARGETNAME=nleddrv
+RELEASETYPE=PLATFORM
+TARGETTYPE=LIBRARY
+NOMIPS16CODE=1
+
+SOURCES= \
+    nleddrv.cpp

@@ -1,0 +1,12 @@
+!if 0
+Battery driver stub for GWES (from the CEPC sample): the PS2 runs on mains power.
+!endif
+
+SYNCHRONIZE_DRAIN=1
+TARGETNAME=battery
+RELEASETYPE=PLATFORM
+TARGETTYPE=LIBRARY
+NOMIPS16CODE=1
+
+SOURCES= \
+    battery.c

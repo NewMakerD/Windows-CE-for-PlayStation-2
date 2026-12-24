@@ -1,0 +1,147 @@
+17:45:38.096 info  settings  Parsing input map "Gamepad (default)"...
+17:45:38.097 info  settings  Parsing input map "Keyboard (default)"...
+17:45:38.137 info       ps2  System 2: 32 MB EE RAM, 2 MB IOP RAM
+17:45:38.195 info       ps2  System 1: 32 MB EE RAM, 2 MB IOP RAM
+17:45:38.198 info      smap  Link up
+17:45:38.218 info       elf  Loaded 774 symbols (575 functions, 199 data)
+17:45:38.224 info        ee  MMU emulation enabled
+17:45:38.260 info    ee_tty  # Initialize memory (rev:3.63, ctm:393Mhz, cpuclk:295Mhz detected)
+17:45:38.310 info   iop_tty  PlayStation 2 ======== Hard reset boot
+17:45:38.312 info   iop_tty   ROMGEN=2001-1004, IOP info (CPUID=1f, CACH_CONFIG=ffffffff, 2MB, IOP mode)
+17:45:38.312 info   iop_tty   <20011004-175839,ROMconf,PS20160EC20011004.bin:11520>
+17:45:38.362 info    ee_tty  # Total accessable memory size: 32 MB (B:2:8:0) (363:2:0000)
+17:45:38.378 info    ee_tty  # TLB spad=0 kernel=1:12 default=13:30 extended=31:38
+17:45:38.387 info    ee_tty  # Initialize Start.
+17:45:38.398 info    ee_tty  # Initialize GS ...
+17:45:38.398 info    ee_tty  # Initialize INTC ...
+17:45:38.398 info    ee_tty  # Initialize TIMER ...
+17:45:38.399 info    ee_tty  # Initialize DMAC ...
+17:45:38.402 info    ee_tty  # Initialize VU1 ...
+17:45:38.404 info    ee_tty  # Initialize VIF1 ...
+17:45:38.405 info    ee_tty  # Initialize GIF ...
+17:45:38.405 info    ee_tty  # Initialize VU0 ...
+17:45:38.406 info    ee_tty  # Initialize VIF0 ...
+17:45:38.407 info    ee_tty  # Initialize IPU ...
+17:45:38.412 info    ee_tty  # Initialize FPU ...
+17:45:38.413 info    ee_tty  # Initialize User Memory ...
+17:45:38.469 info    ee_tty  # Initialize Scratch Pad ...
+17:45:38.470 info    ee_tty  # Initialize Done.
+17:45:38.512 info    ee_tty  EE DECI2 Manager version 0.06 Jul  4 2001 16:03:45
+17:45:38.512 info    ee_tty    CPUID=2e20, BoardID=0, ROMGEN=2001-1004, 32M
+17:45:39.556 info    vulkan  Using Vulkan device "Intel(R) Iris(R) Xe Graphics". API version 1.4.323.0 Driver version 195bb0
+17:45:39.556 warn    vulkan  Requested device extension not supported: VK_EXT_descriptor_buffer
+17:45:39.556 warn    vulkan  Requested device extension not supported: VK_EXT_filter_cubic
+17:45:39.687 info  platform  Got higher priority class
+[INFO]: Enabling instance extension: VK_KHR_get_physical_device_properties2.
+[INFO]: Enabling instance extension: VK_KHR_surface.
+[INFO]: Enabling instance extension: VK_KHR_win32_surface.
+[INFO]: Using Vulkan GPU: Intel(R) Iris(R) Xe Graphics
+[INFO]: Enabling device extension: VK_KHR_swapchain.
+[INFO]: Enabling device extension: VK_EXT_descriptor_indexing.
+[INFO]: Enabling device extension: VK_KHR_timeline_semaphore.
+[INFO]: Enabling device extension: VK_KHR_8bit_storage.
+[INFO]: Enabling device extension: VK_KHR_shader_float16_int8.
+[INFO]: Enabling device extension: VK_EXT_scalar_block_layout.
+[INFO]: Enabling device extension: VK_KHR_push_descriptor.
+[INFO]: Enabling device extension: VK_EXT_shader_subgroup_vote.
+[INFO]: Enabling device extension: VK_EXT_shader_subgroup_ballot.
+[INFO]: Enabling device extension: VK_EXT_subgroup_size_control.
+[INFO]: Enabling device extension: VK_EXT_index_type_uint8.
+[INFO]: Enabling device extension: VK_KHR_synchronization2.
+[INFO]: Enabling device extension: VK_KHR_create_renderpass2.
+[INFO]: Enabling device extension: VK_EXT_memory_priority.
+[INFO]: Enabling device extension: VK_EXT_memory_budget.
+[INFO]: Enabling device extension: VK_EXT_pageable_device_local_memory.
+[INFO]: Enabling device extension: VK_EXT_external_memory_host.
+[INFO]: Enabling device extension: VK_KHR_load_store_op_none.
+[INFO]: Enabling device extension: VK_KHR_buffer_device_address.
+[INFO]: Initializing pipeline cache.
+17:45:40.173 info        gs  Loaded pipeline cache (152616108 bytes)
+[INFO]: UMA-style device detected. Avoiding redundant readback copies.
+[INFO]: Using image slab size of 2379 MiB.
+[INFO]: Using max allocated image memory per flush of 356 MiB.
+17:45:40.379 info     input  Adding default database
+17:45:40.553 info   iop_tty  IOP Realtime Kernel Ver.0.9.1
+17:45:40.554 info   iop_tty      Copyright 1999 (C) Sony Computer Entertainment Inc. 
+17:45:40.574 info   iop_tty  Reboot service module.(99/11/10)
+17:45:40.613 info   iop_tty  cdvd driver module version 0.1.1 (C)SCEI
+17:45:40.615 info   iop_tty  Load File service.(99/11/05)
+17:45:40.616 info   iop_tty  Multi Threaded Fileio module.(99/11/15) 
+17:45:40.616 info   iop_tty  iop heap service (99/11/03)
+17:45:40.631 info   iop_tty  loadelf: fname cdrom0:\CEBOOT.ELF;1 secname all
+17:45:40.632 info   iop_tty  loadelf version 3.30
+17:45:40.675 info   iop_tty  Input ELF format filename = cdrom0:\CEBOOT.ELF;1
+17:45:40.772 info   iop_tty  1 00100000 00040b88 .....
+17:45:40.772 info   iop_tty  Loaded, cdrom0:\CEBOOT.ELF;1
+17:45:40.772 info   iop_tty  start address 0x101340
+17:45:40.772 info   iop_tty  gp address 00000000
+17:45:40.783 info    ee_tty  # Restart Without Memory Clear.
+17:45:40.789 info    ee_tty  # Initialize GS ...
+17:45:40.789 info    ee_tty  # Initialize INTC ...
+17:45:40.789 info    ee_tty  # Initialize TIMER ...
+17:45:40.790 info    ee_tty  # Initialize DMAC ...
+17:45:40.790 info    ee_tty  # Initialize VU1 ...
+17:45:40.792 info    ee_tty  # Initialize VIF1 ...
+17:45:40.792 info    ee_tty  # Initialize GIF ...
+17:45:40.792 info    ee_tty  # Initialize VU0 ...
+17:45:40.794 info    ee_tty  # Initialize VIF0 ...
+17:45:40.794 info    ee_tty  # Initialize IPU ...
+17:45:40.795 info    ee_tty  # Initialize FPU ...
+17:45:40.795 info    ee_tty  # Initialize Scratch Pad ...
+17:45:40.795 info    ee_tty  # Restart Without Memory Clear Done.
+17:45:40.864 info   iop_tty  read/write allocate memory 4000
+17:45:40.865 info   iop_tty  open name rom0:ROMVER flag 1 data 41378
+17:45:40.865 info   iop_tty  open fd = 2
+17:45:40.869 info        gs  SetGsCrt PAL interlaced field
+17:45:40.871 info   iop_tty  open name rom0:ROMVER flag 1 data 41378
+17:45:40.871 info   iop_tty  open fd = 2
+17:45:40.880 info    ee_tty  PS2CE loader (ceboot) 0.4
+17:45:40.884 info    ee_tty  Region: PAL
+17:45:40.887 info    ee_tty  Started as: cdrom0:\CEBOOT.ELF;1
+17:45:40.889 info    ee_tty  Looking for NK.BIN:
+17:45:40.890 info   iop_tty  open name cdrom0:\NK.BIN;1 flag 1 data 41378
+17:45:40.890 info   iop_tty  open fd = 2
+17:45:40.891 info    ee_tty    cdrom0:\NK.BIN;1 ... found
+17:45:40.897 info    ee_tty  Free RAM for the image: 0x00260000-0x01FC0000 (physical)
+[WARN]: Stalled compile (compute, 56ab96b6b76420e7): thread 0 - 12336.199 us (mode: sync, success: yes).
+[WARN]: Stalled compile (graphics, 30c7fb5fabca801c): thread 0 - 11973.699 us (mode: sync, success: yes).
+17:45:47.430 info    ee_tty  Loading cdrom0:\NK.BIN;1 .......................................
+17:45:47.430 info    ee_tty  Loaded 205 records, 10450712 bytes at 0x80400000-0x80E1B294
+17:45:47.430 info    ee_tty  Entry point: 0x80400004
+17:45:47.432 info   iop_tty  loadmodule: fname rom0:SIO2MAN args 0 arg 
+17:45:47.434 info   iop_tty  loadmodule: id 25, ret 0
+17:45:47.434 info   iop_tty  loadmodule: fname rom0:PADMAN args 0 arg 
+17:45:47.445 info   iop_tty  Pad driver. (99/11/22)
+17:45:47.446 info   iop_tty  loadmodule: id 26, ret 0
+17:45:48.026 info    ee_tty  Controller: DualShock in port 1, analog mode locked
+17:45:48.026 info    ee_tty  Starting kernel...
+17:45:49.526 info    ee_tty  PS2CE: kernel MMU code adapted to the R5900 (VR4100 page frames, PageMask)
+17:45:49.526 info    ee_tty  PS2CE: OAL StartUp on the Emotion Engine, entering KernelStart
+17:45:49.545 info    ee_tty  Windows CE Kernel for MIPS Built on May  5 2000 at 17:15:58
+17:45:49.546 info    ee_tty  PS2CE: OEMInit on the Emotion Engine
+17:45:49.559 info    ee_tty  PS2CE: ceboot 0.4, PAL video, image 80400000-80E1B294, entry 80400004
+17:45:49.560 info    ee_tty  PS2CE: image loaded from cdrom0:\NK.BIN;1
+17:45:49.562 info    ee_tty  PS2CE: controller records from the IOP at 000FD000, DualShock analog mode locked
+17:45:49.563 info    ee_tty  PS2CE: CPU PRId 00002E20: implementation 2E (R5900), revision 2.0
+17:45:49.563 info    ee_tty  PS2CE: kernel console on the TV, 91 x 28 characters
+17:45:49.565 info    ee_tty  PS2CE: R5900 MMU patches in place (page frames in 4 KB units, PageMask 0)
+17:45:49.568 info    ee_tty  PS2CE: SELECT held at start keeps this console; L3+R3 switches it and the desktop
+17:45:49.569 info    ee_tty  PS2CE: interrupt vector 0x200 <- 6 words, jump 3C1A8040 375A4E54
+17:45:49.570 info    ee_tty  PS2CE: OEMInit done, 1 ms tick from EE timer 0, performance counter 294912000 Hz
+17:45:50.387 info    ee_tty  InitializeJit
+17:45:51.031 info    ee_tty  PS2CE: GS display 640 x 512, RGB565 -> PSMCT16, interlaced field mode, flicker filter on
+17:45:51.032 info    ee_tty  PS2CE: desktop on the TV; L3+R3 brings this console back
+17:45:51.039 info    ee_tty  ddi_ps2: 640 x 512 x 16 frame buffer at 01F00000, uploads on change, at most every 15 ms
+17:45:51.348 info    ee_tty  PS2CE: whole frame converted and sent to the GS in 6.326 ms
+17:45:52.179 info    ee_tty  ps2pad: controller in port 1 as mouse and keyboard, screen 640 x 512, analog mode locked by ceboot
+17:45:52.198 info    ee_tty  Hello from Windows CE 3.00 (build 126) on the PlayStation 2!
+17:45:52.198 info    ee_tty  ps2hello: RAM 6840 KB free of 7636 KB, page 4096 bytes, processor type 4000
+17:45:52.199 info    ee_tty  ps2hello: clock 15.06.2000 12:00:00
+17:45:52.427 info    ee_tty  ps2pad: port 1 connected, mode 73, frame 120
+17:45:53.636 info    ee_tty  PS2CE: first OEMIdle - the scheduler is running
+17:45:54.348 info    ee_tty  ps2hello: tick 1, 1001 ms since start
+17:45:55.346 info    ee_tty  ps2hello: tick 2, 2002 ms since start
+17:45:56.348 info    ee_tty  ps2hello: tick 3, 3003 ms since start
+17:45:57.347 info    ee_tty  ps2hello: tick 4, 4004 ms since start
+17:45:58.351 info    ee_tty  ps2hello: tick 5, 5005 ms since start
+17:45:58.351 info    ee_tty  ps2hello: hold L1+R1 within a minute for a crash test
