@@ -1,136 +1,121 @@
-# PS2CE — Windows CE 3.0 on the PlayStation 2
+<h1 align="center">Windows CE for PlayStation 2</h1>
 
-*Русская версия: [README.ru.md](README.ru.md)*
+<p align="center">
+  <b>Windows CE 3.0 running natively on the PlayStation 2 — on a real console.</b><br>
+  No emulation layer: the Emotion Engine runs the Windows CE kernel itself.
+</p>
 
-Windows CE 3.0 running natively on the PlayStation 2's Emotion Engine (MIPS R5900),
-without emulation: the Explorer desktop, Internet Explorer, the DualShock 2 as mouse and
-keyboard, an on-screen keyboard and sound through the SPU2.
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-PlayStation%202-003791" alt="Platform: PlayStation 2">
+  <img src="https://img.shields.io/badge/OS-Windows%20CE%203.0-0078D6" alt="OS: Windows CE 3.0">
+  <img src="https://img.shields.io/badge/CPU-MIPS%20R5900-555555" alt="CPU: MIPS R5900">
+  <img src="https://img.shields.io/badge/real%20hardware-SCPH--90008-2ea44f" alt="Runs on a real SCPH-90008">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT">
+</p>
 
-It boots on a real **SCPH-90008** (PAL slim, modchip) from a USB stick through
-uLaunchELF, and in the [Iris](https://github.com/allkern/iris) emulator.
+<p align="center">
+  <img src="docs/iris-desktop.png" width="640" alt="Windows CE 3.0 desktop on the PlayStation 2">
+</p>
 
-![Windows CE 3.0 desktop on the PlayStation 2 (Iris)](docs/iris-desktop.png)
+<p align="center"><a href="README.ru.md">Русская версия</a> · <a href="docs/BUILD.ru.md">Build guide</a> · <a href="docs/STORY.ru.md">The story</a></p>
 
-| Start menu | My Computer | Kernel console (L3+R3) |
-|---|---|---|
-| ![Start menu](docs/iris-pad-startmenu.png) | ![My Computer](docs/iris-pad-mycomputer.png) | ![Kernel console](docs/iris-debug-console.png) |
+---
 
-> **This repository contains no Microsoft code or binaries.** It is the PS2 port: the
-> loader, the board support package (OAL and drivers), the IOP sound module and the
-> tools. To build the operating system image you need your own licensed copy of
-> Microsoft Windows CE 3.0 Platform Builder. The resulting `NK.BIN` contains Microsoft
-> code: please do not publish it.
+## What works
 
-## Status
-
-| What | State |
+| | |
 |---|---|
-| Kernel, scheduler, processes, memory (R5900 MMU with the R4100 kernel) | works |
-| Display: 640×512 PAL / 640×448 NTSC, 16-bit, GS upload | works |
-| GWES, Explorer desktop, Internet Explorer (offline) | works |
-| DualShock 2 as mouse and keyboard, on-screen keyboard | works |
-| Sound: `waveOut` through SPU2 (own IOP module), 48 kHz stereo | works |
-| Kernel text console on the TV, crash reports | works |
-| Boot from USB stick, CD-R / DVD-R (modchip), memory card, `host:` | works (USB tested on hardware) |
-| R5900 short-loop erratum and COP0 hazards (binary patching) | done |
-| Real hardware: SCPH-90008 | desktop, controller and sound work |
-| Network, USB devices in Windows CE, memory card file system | not yet |
+| ✅ | Explorer desktop, Start menu, Internet Explorer (offline) |
+| ✅ | DualShock 2 as mouse and keyboard, on-screen keyboard |
+| ✅ | Sound through the SPU2 (`waveOut`, 48 kHz stereo) |
+| ✅ | 640×512 PAL / 640×448 NTSC, 16-bit colour |
+| ✅ | Kernel text console on the TV, crash reports |
+| ✅ | Boot from a USB stick, CD-R / DVD-R (modchip), memory card |
+| ✅ | **Tested on a real SCPH-90008** (USB stick, uLaunchELF) and in the Iris emulator |
+| 🚧 | Network, USB devices inside Windows CE |
+| 🚧 | Windows CE .NET 4.2 port: boots on the console, sound still silent (not in this repository yet) |
 
-A Windows CE .NET 4.2 port also boots on the console (sound still silent there); it is not
-part of this repository yet.
+## Screenshots
 
-## How it works
-
-- **`ceboot/`** — the loader, built with ps2sdk. It finds `NK.BIN` (next to itself, on
-  `cdrom0:`, `mc0:`, `mass:` or `host:`), loads the Platform Builder BIN records into RAM,
-  starts `rom0:PADMAN` and the sound module on the IOP and jumps into the kernel.
-- **The IOP keeps working for Windows CE**, which has no SIF RPC: PADMAN writes the
-  controller state into EE RAM by DMA, and `iop/ps2snd` plays a PCM ring through SPU2
-  core 1 and reports its state the same way. The kernel only reads and writes memory.
-- **`bsp/PS2/`** — the board support package for Platform Builder 3.0. The images are built
-  with the MIPS **R4100** library set (software floating point, 4 KB pages); the OAL adapts
-  the kernel to the R5900 at boot (page frame units and PageMask of the TLB, the R5900
-  interrupt vector, cache operations, the EE timer as the 1 ms tick) and drives the GS
-  (RGB565 frame converted to PSMCT16 and sent over GIF DMA), the controller and the sound
-  ring. Drivers: `ddi_ps2.dll` (GPE display driver), `ps2wave.dll` (WAVEMDD PDD),
-  `ps2pad.exe` (controller as mouse and keyboard).
-- **`tools/r5900fix.py`** rewrites, before `makeimg`, every loop the R5900 short-loop
-  erratum can hit and puts the `sync.p` the R5900 needs after COP0 writes into the kernel.
-  `tools/r5900verify.py` checks that the finished `NK.BIN` really contains the patched
-  modules (an emulator would not notice the difference, a console does).
-
-The full development log, in Russian, with every problem and how it was solved:
-[`docs/DEVELOPMENT.ru.md`](docs/DEVELOPMENT.ru.md) and the story
-[`docs/STORY.ru.md`](docs/STORY.ru.md).
+<table>
+  <tr>
+    <td align="center"><img src="docs/iris-pad-startmenu.png" width="280"><br>Start menu</td>
+    <td align="center"><img src="docs/iris-pad-mycomputer.png" width="280"><br>My Computer</td>
+    <td align="center"><img src="docs/iris-pad-keyboard.png" width="280"><br>On-screen keyboard (L3)</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/iris-cop0-explorer.png" width="280"><br>Explorer</td>
+    <td align="center"><img src="docs/iris-cop0-cmd.png" width="280"><br>Command Prompt</td>
+    <td align="center"><img src="docs/iris-debug-console.png" width="280"><br>Kernel console (L3+R3)</td>
+  </tr>
+</table>
 
 ## Controls
 
 | Button | Action |
 |---|---|
-| Left stick (D-pad in digital mode) | pointer |
+| Left stick | pointer |
 | × / ○ | left / right mouse button |
 | □ / △ | Enter / Esc |
 | START | Start menu |
 | SELECT | Alt+Tab |
-| L1 / R1, L2 / R2 | Shift+Tab / Tab, Page Up / Page Down |
-| D-pad (analog mode) | arrow keys |
+| L1 / R1 · L2 / R2 | Shift+Tab / Tab · Page Up / Page Down |
+| D-pad | arrow keys |
 | L3 | on-screen keyboard |
-| L3+R3 | kernel text console ↔ desktop |
+| L3+R3 | kernel console ↔ desktop |
 
-While the loader runs: hold **△** to start without sound, hold **SELECT** to keep the
-text console on the TV.
+While the loader runs, hold **△** to start without sound or **SELECT** to keep the console on the TV.
 
-## Building
+## Try it
 
-Step-by-step guide from scratch (in Russian for now): [`docs/BUILD.ru.md`](docs/BUILD.ru.md). In short, you need:
+> **This repository contains no Microsoft code or binaries.** The Windows CE image (`NK.BIN`)
+> is built with your own copy of Microsoft Windows CE 3.0 Platform Builder and contains
+> Microsoft code, so it is not distributed here.
 
-- a Windows 2000 virtual machine (VMware Workstation, `vmrun`) with **Platform Builder 3.0**
-  and its MIPS R4100 libraries installed in `C:\WINCE300`;
-- the **ps2dev toolchain and ps2sdk** (the scripts use WSL Ubuntu with `~/.ps2dev-env.sh`);
-- **Python 3**.
+1. **Build** the image: step-by-step guide from an empty PC (in Russian for now) —
+   [`docs/BUILD.ru.md`](docs/BUILD.ru.md). In short: a Windows 2000 VM with Platform Builder 3.0,
+   the ps2dev toolchain in WSL, then `build.cmd` and `pb-build.cmd full`.
+2. **Run on a PS2**: `copy-to-usb.cmd E:` and start `mass:/PS2CE/ceboot.elf` from uLaunchELF,
+   or burn `PS2CE.bin`/`.cue` (CD-R) or `PS2CE.iso` (DVD-R) for a modchip.
+3. **Or run in [Iris](https://github.com/allkern/iris)**: `run-iris.cmd` with your own BIOS dump.
+   PCSX2 does not emulate the EE TLB and cannot run it.
 
-```
-build.cmd                  rem ceboot.elf and PS2SND.IRX into out\
-pb-build.cmd full          rem the IESAMPLE image in the VM -> out\ce\NK.BIN, PS2CE.iso, PS2CE.bin/.cue
-```
+## How it works
 
-`pb-build.cmd` copies `bsp\PS2` into the VM as `C:\WINCE300\PLATFORM\PS2`, takes the two
-GWES stubs (`battery.c`, `nleddrv.cpp`) from Platform Builder's own CEPC sample, builds
-the image, patches the modules for the R5900, rebuilds the image from them and checks it
-with `r5900verify.py` (report: `out\ce\r5900verify.txt`). `pb-build.cmd quick` rebuilds
-only the platform; `MINKERN` instead of the default `IESAMPLE` builds a kernel-only image.
+<details>
+<summary>The short version</summary>
 
-## Running
+- **`ceboot/`** — the loader (ps2sdk). It finds `NK.BIN` next to itself, on `cdrom0:`, `mc0:`,
+  `mass:` or `host:`, loads the Platform Builder BIN records into RAM, starts the controller and
+  sound modules on the IOP and jumps into the kernel.
+- **The IOP keeps working for Windows CE**, which has no SIF RPC: PADMAN writes the controller
+  state into EE RAM by DMA, and the `iop/ps2snd` module plays a PCM ring through SPU2 core 1
+  and reports its state the same way. The kernel only reads and writes memory.
+- **`bsp/PS2/`** — the board support package for Platform Builder 3.0. The image is built from
+  the MIPS **R4100** library set; the OAL adapts the kernel to the R5900 at boot (TLB page frame
+  units and PageMask, the R5900 interrupt vector, cache operations, the EE timer as the 1 ms
+  tick) and drives the GS, the controller and the sound ring. Drivers: `ddi_ps2.dll` (display),
+  `ps2wave.dll` (sound), `ps2pad.exe` (controller as mouse and keyboard).
+- **`tools/r5900fix.py`** rewrites every loop the R5900 short-loop erratum can hit and puts the
+  `sync.p` the R5900 needs after COP0 writes into the kernel; `tools/r5900verify.py` checks that
+  the finished `NK.BIN` really contains the patched modules. An emulator would never notice
+  the difference — a real console does.
 
-**Real PS2 (USB):** a FAT32 stick with an MBR partition table, then
-
-```
-copy-to-usb.cmd E:         rem E:\PS2CE\ceboot.elf, NK.BIN, PS2SND.IRX
-```
-
-and start `mass:/PS2CE/ceboot.elf` from uLaunchELF / wLaunchELF. Loading 10 MB over
-USB 1.1 takes 10–20 seconds.
-
-**Real PS2 (disc, modchip):** burn `out\ce\PS2CE.bin`/`.cue` to a CD-R (Mode 2) or
-`out\ce\PS2CE.iso` to a DVD-R.
-
-**Iris emulator:** `run-iris.cmd` (`host`, `disc`, `cd` or `usb`); set `IRIS` and `PS2_BIOS`
-to your emulator and your own BIOS dump. PCSX2 does not emulate the EE TLB and stops at
-the first TLB miss.
+The full development log (in Russian): [`docs/DEVELOPMENT.ru.md`](docs/DEVELOPMENT.ru.md).
+</details>
 
 ## Credits
 
-- [ps2dev / ps2sdk](https://github.com/ps2dev/ps2sdk) — toolchain, loader libraries, IOP
-  modules, the debug font.
-- [Iris](https://github.com/allkern/iris) — the emulator that made this possible before
-  the first run on hardware.
+- [ps2dev / ps2sdk](https://github.com/ps2dev/ps2sdk) — toolchain, loader libraries, IOP modules,
+  the console font.
+- [Iris](https://github.com/allkern/iris) — the emulator that made this possible before the first
+  run on hardware.
 - [Freedoom](https://freedoom.github.io/) — the door sound of the audio test.
 
-Windows, Windows CE and Platform Builder are trademarks of Microsoft Corporation.
-PlayStation is a trademark of Sony Interactive Entertainment. This project is not affiliated
-with either.
+Windows, Windows CE and Platform Builder are trademarks of Microsoft Corporation. PlayStation is a
+trademark of Sony Interactive Entertainment. This project is not affiliated with either.
 
 ## License
 
 The PS2CE code is under the [MIT License](LICENSE). Third-party parts keep their licenses:
-see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
