@@ -125,7 +125,6 @@ the first TLB miss.
 - [Iris](https://github.com/allkern/iris) — the emulator that made this possible before
   the first run on hardware.
 - [Freedoom](https://freedoom.github.io/) — the door sound of the audio test.
-- Developed with the help of an AI assistant.
 
 Windows, Windows CE and Platform Builder are trademarks of Microsoft Corporation.
 PlayStation is a trademark of Sony Interactive Entertainment. This project is not affiliated
